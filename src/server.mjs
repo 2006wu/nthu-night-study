@@ -8,12 +8,12 @@ import {weeklyService} from './weekly.mjs';
 import {bookingService} from './booking.mjs';
 import {cancellationService} from './cancellation.mjs';
 import {deploymentConfig} from './deployment.mjs';
+import {requestLibrary} from './library-client.mjs';
 
 const PUBLIC_DIR=new URL('../public/',import.meta.url);
 const deployment=deploymentConfig();
 const PORT=deployment.port;
 const ORIGIN=deployment.origin;
-const API='https://libsms.lib.nthu.edu.tw/RWDAPI_New';
 const IDP='https://idm.nthu.ust.edu.tw';
 const ENTRY=IDP+'/openid/886UST_NTHU/authorize/?client_id=227897&response_type=code&redirect_uri=https://libsms.lib.nthu.edu.tw/openidcallback.aspx&state=RWD&scope=openid';
 const sessions=new Map();
@@ -57,12 +57,12 @@ async function prepare(s) {
   return {captcha:`data:${s.captchaType};base64,${s.captcha.toString('base64')}`};
 }
 async function api(s,name,params={},withAuth=true) {
-  const u=new URL(API+'/'+name);for(const [k,v]of Object.entries({...params,...(withAuth?s.auth:{}),restype:'json'}))if(v!==null&&v!==undefined)u.searchParams.set(k,String(v));
-  const r=await s.remote.request(u.href);let data;try{data=JSON.parse(await r.text());}catch{throw new Error('官方回傳非預期資料，請稍後再試');}
-  const first=Array.isArray(data)?data[0]:data;
-  if(['3','4'].includes(String(first?.rescode))){s.auth=null;throw Object.assign(new Error('官方登入已過期，請重新登入'),{officialRejected:true});}
-  if(String(first?.rescode)!=='1')throw Object.assign(new Error(String(first?.resmsg||'官方查詢失敗')),{officialRejected:true});
-  return data;
+  try {
+    return await requestLibrary(s.remote, name, params, withAuth ? s.auth : null);
+  } catch (error) {
+    if (error.sessionExpired) s.auth=null;
+    throw error;
+  }
 }
 let remainderCache={at:0,value:null};
 async function currentRemainder() {

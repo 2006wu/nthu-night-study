@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {bookingService,selectedSlots} from './booking.mjs';
+import {bookingService,selectedSlots} from '../src/booking.mjs';
 const start=Date.parse('2099-10-17T23:00:00+08:00'),half=1800000;
 const rows=[{bookdate:'2099/10/17',booktime:'23:00~23:29',bookvalue:'22',canbook:'1'},{bookdate:'2099/10/17',booktime:'23:30~23:59',bookvalue:'23',canbook:'1'},{bookdate:'2099/10/18',booktime:'00:00~00:29',bookvalue:'24',canbook:'1'}];
 function setup(mode='success'){

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cancellationService} from './cancellation.mjs';
+import {cancellationService} from '../src/cancellation.mjs';
 function setup(mode='success'){
   const calls=[];let rows=[{bookid:'b1',userid:'self',spacetype:'8',devname:'M154',zoneid:'8_4E',bookedatetime:'20991017 23:00:00~23:59:59',usestatus:'0'}];
   let clock=1000;

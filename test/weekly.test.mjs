@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {weeklyService,chooseSeats,taipeiDate,reservationBounds} from './weekly.mjs';
+import {weeklyService,chooseSeats,taipeiDate,reservationBounds} from '../src/weekly.mjs';
 const start=Date.parse('2099-10-17T12:00:00+08:00');
 const a={seat:'M001',deviceid:'1'},b={seat:'M002',deviceid:'2'},c={seat:'M003',deviceid:'3'};
 test('七天優先同座位，收藏只在換位次數相同時優先',()=>{const options=[[a,b],[a,b],[a],[a,b],[a,b],[a,b],[a,b]];assert.deepEqual(chooseSeats(options,['M002']).map(x=>x.seat),Array(7).fill('M001'));});

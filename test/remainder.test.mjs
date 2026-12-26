@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseNightRemainder} from './remainder.mjs';
+import {parseNightRemainder} from '../src/remainder.mjs';
 
 test('只取官方 A 區目前空位數量',()=>{
   const data=[{rescode:'1',resdata:[{zoneid:'8_4B',count:'20'},{zoneid:'8_4A',zonename:'4F-夜讀區A',count:'36'}]}];

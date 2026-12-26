@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {availability,slotBounds} from './availability.mjs';
+import {availability,slotBounds} from '../src/availability.mjs';
 const sample={bookdate:['2026/10/17','2026/10/17','2026/10/18','2026/10/18','2026/10/18'],booktime:['23:00~23:29','23:30~23:59','00:00~00:29','00:30~00:59','01:00~01:29'],deviceinfo:[{zoneid:'8_4E',devicename:'M154',canbook:['1','1','1','0','1']},{zoneid:'8_4B',devicename:'M037',canbook:['0','1','1','1','1']}]};
 test('半小時結束點與跨午夜',()=>{const b=slotBounds('20261017','23:30~23:59');assert.equal(new Date(b.end).toISOString(),'2026-10-17T16:00:00.000Z');});
 test('連續空檔遇到不可預約即中斷',()=>{const d=availability(sample,'2026-10-17T23:00');const r=d.results.filter(x=>x.seat==='M154');assert.equal(r.length,2);assert.equal(r[0].minutes,90);assert.equal(r[1].minutes,30);assert.equal(r[1].waitMinutes,120);assert.equal(d.seats,2);});
